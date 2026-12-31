@@ -48,3 +48,15 @@ test("actual HTML/script entry flow updates filters, empty state and reset", () 
   assert.equal(elements.status.value, "");
   assert.ok(elements.region.focused);
 });
+
+test("HTML policy restricts scripts, styles, and network resources", () => {
+  const root = path.resolve(__dirname, "..");
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
+  for (const directive of ["default-src 'none'", "script-src 'self'", "style-src 'self'",
+    "object-src 'none'", "connect-src 'none'", "base-uri 'none'", "form-action 'none'"])
+    assert.ok(csp.includes(directive));
+  assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval|https?:/);
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  assert.doesNotMatch(app, /innerHTML|outerHTML|insertAdjacentHTML|\.style\.|eval\s*\(/);
+});

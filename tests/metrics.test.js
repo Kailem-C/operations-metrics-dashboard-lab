@@ -39,3 +39,13 @@ test("invalid inputs fail explicitly", () => {
 test("exact promised duration counts as on time", () => {
   assert.equal(metrics.summarize([{...rows[0], actual: rows[0].planned}]).onTime, 1);
 });
+
+test("bounded datasets and strict end-of-string validation", () => {
+  assert.throws(() => metrics.validate(new Array(metrics.MAX_ROWS + 1)), RangeError);
+  assert.throws(() => metrics.validate([{...rows[0], id: "D-001\n"}]), TypeError);
+  assert.throws(() => metrics.validate([{...rows[0], region: "Coast\n"}]), TypeError);
+  const distinct = Array.from({length: 1000}, (_, i) => ({
+    ...rows[0], id: "D-" + i, region: "Region-" + String.fromCharCode(65 + i % 26)
+  }));
+  assert.equal(metrics.summarizeRegions(distinct).reduce((n, group) => n + group.total, 0), 1000);
+});

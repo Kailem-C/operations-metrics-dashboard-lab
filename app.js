@@ -28,9 +28,9 @@
       const line = make("div");
       line.className = "region-row";
       const name = make("span", group.region); name.className = "region-label";
-      const track = make("div"); track.className = "track"; track.setAttribute("aria-hidden", "true");
-      const fill = make("span"); fill.className = "fill";
-      fill.style.width = `${(group.onTimeRate ?? 0) * 100}%`; track.append(fill);
+      const track = make("progress"); track.className = "track";
+      track.setAttribute("aria-hidden", "true");
+      track.max = 100; track.value = (group.onTimeRate ?? 0) * 100;
       const label = make("span", metrics.formatRate(group.onTimeRate) +
         ` (${group.onTime}/${group.completed})`);
       label.className = "metric-label";
@@ -67,6 +67,6 @@
     render();
   } catch (error) {
     el("notice").textContent = "The demonstration dataset could not be loaded.";
-    console.error(error);
+    // Avoid echoing arbitrary input or exceptions to logs.
   }
 })();

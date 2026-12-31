@@ -4,12 +4,10 @@ A small, responsive web dashboard exploring the delivery completion and timeline
 
 ## Run locally
 
-Open `index.html` in any modern browser. No server, account, dependency install or external network request is necessary.
-
-Optional local server:
+Serve the static files on your computer; no account, dependency install or external network requests are necessary. The loopback-only server is for local testing. Direct file opening can be affected by browser-specific CSP treatment.
 
 ```bash
-python -m http.server 8000
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
 Then open http://localhost:8000/.
@@ -42,3 +40,7 @@ node --test tests/*.test.js
 ## Skills demonstrated
 
 JavaScript validation and pure functions, modular frontend architecture, basic descriptive statistics, responsive CSS, semantic markup, accessible filter updates, automated verification, and explicit KPI limitations.
+
+## Security boundaries
+
+Static fictional fixture only; no external scripts, remote APIs, analytics, credentials, or persistent storage. Content Security Policy permits same-origin scripts and styles only, with all other resource classes denied by default; the app does not inject HTML or inline styles. Records are capped at 10,000; regional grouping is linear before sorting. No third-party packages are required. For hosted deployment, serve the CSP as an HTTP header and add frame-ancestors, X-Content-Type-Options, and HTTPS configuration. Header delivery and real-browser enforcement have not been verified by the local unit tests. Never replace the fixture with sensitive records or publish arbitrary exports.
