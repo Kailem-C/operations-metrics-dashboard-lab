@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Synthetic delivery operations analytics demo">
+  <title>Operations Metrics Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="metrics.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <p class="eyebrow">PORTFOLIO LAB / 01</p>
+    <h1>Operations metrics</h1>
+    <p>Explore performance using fictional delivery records. No live business data.</p>
+  </header>
+  <main>
+    <section class="filters" aria-label="Delivery filters">
+      <label for="region">Region<select id="region"><option value="">All regions</option></select></label>
+      <label for="status">Status<select id="status">
+        <option value="">All statuses</option><option value="completed">Completed</option>
+        <option value="pending">Pending</option><option value="canceled">Canceled</option>
+      </select></label>
+      <button type="button" id="reset">Reset filters</button>
+    </section>
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+    <section aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Performance snapshot</h2>
+      <div class="cards">
+        <article><p>Records</p><strong id="total">–</strong><span>Selected deliveries</span></article>
+        <article><p>Completed</p><strong id="completed">–</strong><span>Completed deliveries</span></article>
+        <article><p>Completion rate</p><strong id="completion-rate">–</strong><span>Completed ÷ selected records</span></article>
+        <article><p>On-time rate</p><strong id="on-time-rate">–</strong><span>On time ÷ completed</span></article>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="region-heading">
+      <h2 id="region-heading">On-time performance by region</h2>
+      <p>Bars use each region’s completed deliveries as the denominator.</p>
+      <div id="region-results"></div>
+    </section>
+    <section class="panel" aria-labelledby="records-heading">
+      <h2 id="records-heading">Delivery details</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable delivery records table">
+        <table>
+          <caption>Filtered synthetic delivery records</caption>
+          <thead><tr><th scope="col">ID</th><th scope="col">Region</th><th scope="col">Status</th><th scope="col">Planned minutes</th><th scope="col">Actual minutes</th></tr></thead>
+          <tbody id="records"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer>Educational demo only • All records are fictional.</footer>
+</body>
+</html>

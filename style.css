@@ -1,0 +1,41 @@
+* { box-sizing: border-box; }
+:root { font-family: system-ui, sans-serif; color: #132f45; background: #eef3f7; }
+body { margin: 0; }
+.top { background: #102d43; color: #fff; padding: clamp(2rem, 6vw, 4rem) max(1.25rem, calc((100% - 68rem) / 2)); }
+.eyebrow { letter-spacing: .13em; font-size: .78rem; color: #a9e2e5; font-weight: bold; }
+h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); }
+.top p:last-child { color: #dbe7ed; max-width: 48rem; margin-bottom: 0; }
+main { max-width: 70rem; margin: 0 auto; padding: 1.25rem; }
+h2 { font-size: 1.2rem; margin-top: 0; }
+.filters { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; background: white; padding: 1rem; border-radius: .8rem; }
+label { display: flex; flex-direction: column; gap: .4rem; font-weight: 600; }
+select, button { color: inherit; border: 1px solid #688297; border-radius: .35rem; font: inherit; background: white; padding: .65rem; min-height: 2.8rem; }
+button { background: #15465c; color: white; cursor: pointer; }
+button:hover { background: #0e3548; }
+:focus-visible { outline: 3px solid #ec9f19; outline-offset: 3px; }
+.notice { min-height: 1.5rem; color: #314f61; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; }
+article, .panel { background: white; border-radius: .8rem; border: 1px solid #d7e1e5; padding: 1.2rem; }
+article p { margin: 0; font-weight: 600; }
+article strong { display: block; margin: .7rem 0; font-size: 2rem; color: #145265; }
+article span { color: #435c68; font-size: .84rem; }
+.panel { margin-top: 1.2rem; }
+.panel > p { color: #435c68; }
+.region-row { display: grid; grid-template-columns: minmax(5rem, 1fr) minmax(5rem, 2fr) minmax(5.5rem, 1fr); gap: .75rem; align-items: center; border-top: 1px solid #e0e7eb; padding: .9rem 0; }
+.track { background: #dce7eb; height: .7rem; border-radius: 1rem; overflow: hidden; }
+.fill { background: #137375; display: block; height: 100%; border-radius: 1rem; }
+.region-label { font-weight: 600; }
+.metric-label { text-align: right; font-variant-numeric: tabular-nums; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { text-align: left; margin: 0 0 .75rem; color: #435c68; }
+th, td { padding: .65rem .7rem; border-bottom: 1px solid #e0e7eb; }
+th { background: #e5eef3; }
+tbody tr:nth-child(even) { background: #f6f9fb; }
+footer { text-align: center; color: #435c68; padding: 1.5rem; font-size: .85rem; }
+@media (max-width: 36rem) {
+  main { padding: .8rem; }
+  .filters { display: grid; }
+  article { padding: 1rem; }
+  .region-row { gap: .4rem; font-size: .85rem; }
+}
